@@ -1,0 +1,120 @@
+/* === Основные стили === */
+body {
+  min-height: 100vh;
+}
+
+.placeholder-box {
+  min-height: 240px;
+}
+
+.placeholder-image {
+  min-height: 320px;
+}
+
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+
+/* === Стили для каталога === */
+
+/* Изображение в карточке товара */
+.product-card__image-wrapper {
+  height: 200px;
+  overflow: hidden;
+  background-color: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Если изображение не загрузилось, показываем заглушку */
+.product-card__image[src="images/product-1.jpg"],
+.product-card__image[src^="images/product-"] {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 2rem;
+  object-fit: none;
+  padding: 1rem;
+}
+
+/* Рейтинг */
+.product-card__rating {
+  color: #f59e0b;
+  font-size: 0.9rem;
+}
+
+/* Статус товара */
+.product-card__status {
+  font-size: 0.85rem;
+}
+
+.product-card__status:contains('В наличии') {
+  color: #059669;
+}
+
+/* === Стили для формы === */
+
+.form-error {
+  min-height: 1.25rem;
+  font-size: 0.85rem;
+}
+
+.form-message {
+  min-height: 1.5rem;
+}
+
+/* === Стили для блока проверки JavaScript === */
+
+.product-output {
+  white-space: pre-wrap;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* === Сообщение о пустом результате === */
+
+.catalog-empty {
+  display: block;
+}
+
+.catalog-empty[hidden] {
+  display: none;
+}
+
+/* === Акцент при ошибке в поле === */
+
+input[aria-invalid="true"] {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 0.2rem rgba(220, 38, 38, 0.25);
+}
+
+/* === Счётчик корзины === */
+
+.cart-counter {
+  font-weight: 600;
+}
+
+/* === Адаптивность для каталога === */
+
+@media (max-width: 575.98px) {
+  .product-card__image-wrapper {
+    height: 160px;
+  }
+}

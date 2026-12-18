@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог — Bootstrap Shop</title>
+  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/custom.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Bootstrap Shop</a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar"
+        aria-expanded="false"
+        aria-label="Переключить навигацию"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Главная</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link active" href="catalog.html">Каталог</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="product.html">Товар</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="order.html">Заявка</a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              Дополнительно
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="catalog.html">Все товары</a></li>
+              <li><a class="dropdown-item" href="order.html">Оформить заявку</a></li>
+              <li><a class="dropdown-item" href="index.html">Популярное</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1 class="h2 mb-0">Каталог товаров</h1>
+      <a class="btn btn-outline-primary" href="order.html">
+        Оставить заявку
+      </a>
+    </div>
+
+    <!-- Элементы управления каталогом -->
+    <section class="catalog-controls" aria-label="Управление каталогом">
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+          <div class="catalog-controls__group">
+            <label for="catalog-search" class="form-label">Поиск товара</label>
+            <input
+              id="catalog-search"
+              class="catalog-controls__input form-control"
+              type="search"
+              placeholder="Введите название товара"
+              autocomplete="off"
+            >
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="catalog-controls__group">
+            <label for="category-filter" class="form-label">Категория</label>
+            <select id="category-filter" class="catalog-controls__select form-select">
+              <option value="all">Все категории</option>
+              <option value="kitchen">Кухня</option>
+              <option value="home">Дом</option>
+              <option value="electronics">Электроника</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="catalog-controls__group">
+            <label for="sort-select" class="form-label">Сортировка</label>
+            <select id="sort-select" class="catalog-controls__select form-select">
+              <option value="default">По умолчанию</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+              <option value="title-asc">По названию А-Я</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Количество найденных товаров -->
+    <p class="catalog-count" aria-live="polite"></p>
+
+    <!-- Сообщение о пустом результате -->
+    <p class="catalog-empty alert alert-warning" hidden>
+      По выбранным условиям товары не найдены.
+    </p>
+
+    <!-- Контейнер для карточек товаров -->
+    <div class="row g-4" data-products-container></div>
+  </main>
+
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container">
+      <div class="row align-items-center g-3">
+        <div class="col-12 col-md-6">
+          <p class="mb-0">
+            &copy; 2026 Bootstrap Shop. Учебный проект.
+          </p>
+        </div>
+
+        <div class="col-12 col-md-6 text-md-end">
+          <a class="text-white text-decoration-none me-3" href="catalog.html">
+            Каталог
+          </a>
+          <a class="text-white text-decoration-none" href="order.html">
+            Заявка
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/bootstrap/js/bootstrap.bundle.js"></script>
+</body>
+</html>

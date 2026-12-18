@@ -1,0 +1,28 @@
+/* === Дополнительные адаптивные стили === */
+
+/* Каталог: 3 колонки на десктопе, 2 на планшете, 1 на мобильном */
+@media (min-width: 768px) {
+  [data-products-container] > .product-card {
+    width: calc(50% - 0.75rem);
+  }
+}
+
+@media (min-width: 992px) {
+  [data-products-container] > .product-card {
+    width: calc(33.333% - 1rem);
+  }
+}
+
+/* Элементы управления каталогом на мобильных */
+@media (max-width: 575.98px) {
+  .catalog-controls__group {
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Адаптация превью */
+@media (max-width: 767.98px) {
+  .product-output {
+    font-size: 0.8rem;
+  }
+}
